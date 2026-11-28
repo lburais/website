@@ -66,11 +66,12 @@ to `TripMap` for older trips or when satellite imagery could not be generated.
 When the matching `.inc` file is present beside the map, its photo bubbles
 link to the corresponding footprint sections. Rescrape and reconvert older
 trips to generate these overlays.
-Country and footprint flag images are shared under `output/flags/`, copied from
-`content/articles/findpenguins/flags/`. New scraped trips provide `CountryFlags`
-as semicolon-separated `name|flags/path.webp` pairs and footprint `Flag` paths;
-the PDF generator uses the same source images. Rescrape older trips to replace
-their flag emoji with images.
+Trip titles retain their original flag emoji; the trip cards and PDF headings do
+not add flags to them. Country and footprint flag images are shared under
+`output/flags/`, copied from `content/articles/findpenguins/flags/`. Scraped
+trips provide `CountryFlags` as semicolon-separated `name|flags/path.webp` pairs
+and footprint `Flag` paths for the separate country details. Rescrape older trips
+and reconvert their archives to restore flags previously removed from titles.
 
 The `weasypdf` plugin generates one PDF per `findpenguins` trip, including its
 `footprint` articles. With the default filename, PDFs are written to

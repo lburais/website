@@ -200,8 +200,8 @@
                             {% endif %}
                             <div class="aventure-heading">
                                 <h2 class="aventure-title">{{ article.title }}</h2>
-                                <p class="aventure-subtitle">
-                                    {% if article.date %}
+                                {% if article.date %}
+                                    <p class="aventure-subtitle">
                                         <span>
                                             {% if last_date %}
                                                 {% if article.date.year == last_date.year and article.date.month == last_date.month %}
@@ -215,8 +215,10 @@
                                                 {{ article.date.day }} {{ months[article.date.month - 1] }} {{ article.date.year }}
                                             {% endif %}
                                         </span>
-                                    {% endif %}
-                                    {% if article.city %}- {{ article.city }}{% endif %}
+                                    </p>
+                                {% endif %}
+                                <p class="aventure-subtitle">
+                                    {% if article.city %}{{ article.city }}{% endif %}
                                     {% if article.country %} {% if article.flag and article.flag.startswith('flags/') %}<img class="country-flag" src="{{ SITEURL }}/{{ article.flag }}" alt="">{% endif %} {{ article.country }}{% endif %}
                                 </p>
                                 <p class="aventure-subtitle aventure-trip">
