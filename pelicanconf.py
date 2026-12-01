@@ -30,7 +30,11 @@ THEME_STATIC_DIR = "theme"
 # seront accessibles hors-ligne et localement par vos templates HTML.
 # "pages" and "articles" are included so media are copied next to their generated pages
 # (FindPenguins trip/footprint articles carry their photos and videos).
-STATIC_PATHS = ["images", "pages", "articles", 'documents']
+STATIC_PATHS = ["images", "pages", "articles", 'documents', 'genealogie']
+
+# Empêche Pelican de traiter les fichiers .html de l'arbre comme des articles ou des pages
+ARTICLE_EXCLUDES = ['genealogie']
+PAGE_EXCLUDES = ['genealogie']
 
 # ==========================================
 # CONFIGURATION DES PAGES ET DES URLS

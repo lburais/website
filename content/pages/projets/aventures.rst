@@ -2,7 +2,7 @@
 :Date: 2026-11-04
 :Modified: 2026-11-04
 :Slug: projet-aventures
-:Category: Projet
+:Category: projets
 :Author: Laurent Burais
 :Summary: Nos aventures à venir
 :Lang: fr
