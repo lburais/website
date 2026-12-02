@@ -57,11 +57,12 @@ body.base {
 
 .home-menu .pure-menu-heading {
     margin: 0;
-    padding: 0 1em;
+    padding: 0 4em 0 1em;
     font-size: clamp(1.2rem, 3vw, 1.65rem);
     font-weight: 750;
     color: var(--title-color);
     text-transform: none !important;
+    white-space: normal;
 }
 
 .home-menu .pure-menu-heading h1 {
@@ -85,34 +86,59 @@ body.base {
     color: var(--title-color);
 }
 
-.home-menu ul {
-    float: right;
+.site-menu {
+    position: fixed;
+    top: 0.5em;
+    right: 0.5em;
+    z-index: 20;
+    width: auto;
+    color: white;
+    text-align: left;
 }
 
-.home-menu .pure-menu-list li {
-    border-top: none;
-    border-bottom: none;
+.site-menu summary {
+    cursor: pointer;
+    list-style: none;
+    background: black;
+    color: white;
 }
 
-.home-menu .pure-menu-children {
+.site-menu summary::-webkit-details-marker {
+    display: none;
+}
+
+.site-menu .pure-menu-children {
+    left: auto;
+    right: 0;
+    width: max-content;
+    max-width: calc(100vw - 1em);
+    max-height: calc(100vh - 3em);
+    overflow-y: auto;
     background: black;
 }
 
-.home-menu .pure-menu-has-children:hover .pure-menu-children,
-.home-menu .pure-menu-allow-hover:hover .pure-menu-children {
-    left: auto;
-    right: 0;
+.site-menu details[open] .pure-menu-children {
+    display: block;
 }
 
-.home-menu .pure-menu-children li {
-    border-top: none;
-    border-bottom: none;
+@media (hover: hover) {
+    .site-menu details:hover .pure-menu-children {
+        display: block;
+    }
 }
 
-.home-menu .pure-menu-children li a:hover,
-.home-menu .pure-menu-children li a:focus {
-    background: none;
-    color: lightgray;
+.site-menu .pure-menu-link {
+    color: white;
+}
+
+.site-menu .pure-menu-link:hover,
+.site-menu .pure-menu-link:focus {
+    background: #333;
+    color: white;
+}
+
+@media print {
+    .site-menu { display: none; }
 }
 
 .home-menu .infos {

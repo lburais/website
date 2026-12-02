@@ -5,8 +5,14 @@
     <meta http-equiv="refresh" content="0; url={{ SITEURL|e }}/{{ article.redirect_url|e }}">
     <link rel="canonical" href="{{ SITEURL|e }}/{{ article.redirect_url|e }}">
     <title>{{ article.title|e }}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ SITEURL }}/{{ THEME_STATIC_DIR }}/pure/3.1.0/css/pure-min.css">
+    <link rel="stylesheet" href="{{ SITEURL }}/{{ THEME_STATIC_DIR }}/fontawesome/7.1.0/css/fontawesome.min.css">
+    <link rel="stylesheet" href="{{ SITEURL }}/{{ THEME_STATIC_DIR }}/fontawesome/7.1.0/css/solid.min.css">
+    <link rel="stylesheet" href="{{ SITEURL }}/{{ THEME_STATIC_DIR }}/css/main.css">
 </head>
 <body>
+    {% include "inc/menu.html" %}
     <a href="{{ SITEURL|e }}/{{ article.redirect_url|e }}">Voir l'étape dans le carnet de voyage</a>
 </body>
 </html>

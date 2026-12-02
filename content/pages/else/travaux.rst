@@ -1,6 +1,6 @@
 :Title: Travaux
-:Slug: projet-travaux
-:Category: projets
+:Slug: travaux
+:Category: else
 :Date: 2026-10-11
 :Modified: 2026-11-04
 :Author: Laurent Burais

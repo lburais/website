@@ -1,0 +1,32 @@
+<nav class="site-menu pure-menu pure-menu-horizontal" aria-label="Navigation principale">
+  <ul class="pure-menu-list">
+    <li class="pure-menu-item">
+      <details>
+        <summary class="pure-menu-link" aria-label="Menu"><i class="fa-solid fa-bars" aria-hidden="true"></i></summary>
+        <ul class="pure-menu-children">
+          <li class="pure-menu-item">
+            <a class="pure-menu-link" href="{{ SITEURL }}/"><i class="fa-solid fa-house"></i> Famille Burais</a>
+          </li>
+          {% if pages %}
+            {% for p in pages if p.relative_source_path.startswith('pages/') and p.relative_source_path.count('/') == 1 and p.slug != "index" %}
+              <li class="pure-menu-item">
+                {% if p.redirect_url %}
+                  <a href="{{ p.redirect_url }}" class="pure-menu-link" target="_blank">
+                {% else %}
+                  <a href="{{ SITEURL }}/{{ p.slug }}.html" class="pure-menu-link">
+                {% endif %}
+                    <span>{{ p.title }}</span>
+                  </a>
+              </li>
+            {% endfor %}
+            <hr>
+          {% endif %}
+          <li class="pure-menu-item"><a href="{{ SITEURL }}/tags.html" class="pure-menu-link"><i class="fa-solid fa-tags"></i> Tags</a></li>
+          <li class="pure-menu-item"><a href="{{ SITEURL }}/categories.html" class="pure-menu-link"><i class="fa-solid fa-layer-group"></i> Catégories</a></li>
+          <li class="pure-menu-item"><a href="{{ SITEURL }}/archives.html" class="pure-menu-link"><i class="fa-solid fa-boxes-packing"></i> Archives</a></li>
+          <li class="pure-menu-item"><a href="{{ SITEURL }}/authors.html" class="pure-menu-link"><i class="fa-solid fa-pen"></i> Auteurs</a></li>
+        </ul>
+      </details>
+    </li>
+  </ul>
+</nav>

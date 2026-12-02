@@ -1,6 +1,7 @@
 {% include "inc/head.html" %}
 
 <body>
+    {% include "inc/menu.html" %}
     {% set media_dir = article.relative_source_path.rsplit('/', 1)[0] %}
     {% set months = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'] %}
     {% set transport_icons = {
