@@ -1,0 +1,41 @@
+author:
+  fr-FR: Laurent Burais
+clean_urls: false
+copyright_notice: project-author
+copyright_notices: {}
+debug: false
+entity_types:
+  event:
+    generate_html_list: true
+  person:
+    generate_html_list: true
+  place:
+    generate_html_list: true
+  source:
+    generate_html_list: true
+event_types: {}
+extensions:
+  deriver: {}
+  http-api-doc: {}
+  maps: {}
+  mftpkg:
+    configuration:
+      file: /Volumes/Ra/Famille.mftpkg
+  privatizer: {}
+  raspberry-mint: {}
+  trees: {}
+  wikipedia: {}
+genders: {}
+license: all-rights-reserved
+licenses: {}
+lifetime_threshold: 123
+locales:
+- alias: null
+  locale: fr-FR
+logo: null
+name: famille-burais
+place_types: {}
+presence_roles: {}
+title:
+  fr-FR: Famille Burais
+url: http://burais.fr/genealogie

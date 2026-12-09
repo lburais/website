@@ -1,6 +1,8 @@
 
 # -*- coding: utf-8 -*- #
 
+import os
+
 # Informations générales sur le site
 SITENAME = "Famille Burais"
 SITEURL = ""  # Laisser vide pour le développement local
@@ -33,8 +35,8 @@ THEME_STATIC_DIR = "theme"
 STATIC_PATHS = ["images", "pages", "articles", 'documents', 'genealogie']
 
 # Empêche Pelican de traiter les fichiers .html de l'arbre comme des articles ou des pages
-ARTICLE_EXCLUDES = ['genealogie']
-PAGE_EXCLUDES = ['genealogie']
+ARTICLE_EXCLUDES = ['genealogie', 'genealogy']
+PAGE_EXCLUDES = ['genealogie', 'genealogy']
 
 # ==========================================
 # CONFIGURATION DES PAGES ET DES URLS
@@ -43,7 +45,11 @@ PAGE_EXCLUDES = ['genealogie']
 # à partir de votre fichier Markdown 'home.md' sans interférence avec les articles de blog.
 PLUGIN_PATHS = ["plugins"]
 # PLUGINS = ["flat_pages", "wikilinks", "fontawesome", "linkbyslug", "weasypdf", "pdfreader"]
-PLUGINS = ["flat_pages", "wikilinks", "fontawesome", "linkbyslug"]
+PLUGINS = ["flat_pages", "wikilinks", "fontawesome", "linkbyslug", "betty_copy"]
+
+# Betty's generated site is copied into content/genealogie before each build.
+BETTY_PROJECT_PATH = os.path.join(os.path.dirname(__file__), "betty")
+BETTY_OUTPUT_PATH = os.path.join(BETTY_PROJECT_PATH, "output", "www")
 
 # Ensure 'documents' is treated as a source for articles (not excluded)
 ARTICLE_PATHS = ['articles', 'documents']  # Adjust 'articles' to match your existing setup
@@ -76,8 +82,6 @@ import math
 JINJA_FILTERS = {
     'count_to_font_size': lambda c: '{p:.1f}%'.format(p=100 + 25 * math.log(c, 2)),
 }
-
-import os
 
 # Vos autres configurations (SITENAME, PATH, etc.)
 
