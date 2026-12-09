@@ -61,6 +61,21 @@ Remove obsolete generated files from `content/genealogie/` when necessary
 before copying a new build. Review Betty's privacy settings before publishing,
 then rebuild the Pelican site.
 
+### Betty theme
+
+Betty's `raspberry-mint` theme is restyled to match the Pelican theme, using
+Betty's project assets in `betty/assets/` (no npm/webpack changes):
+
+- `templates/base.html.j2` adds a `pelican-theme` body class and wraps the page
+  content in a `content-wrapper` panel.
+- `templates/stylesheets.html.j2` loads `pelican-theme.css` after Betty's styles.
+- `public/static/pelican-theme.css` and `bg-home.jpg` reproduce Pelican's
+  background image, transparent header/footer with white text, Arial 13px body
+  text and white content panel. Keep `bg-home.jpg` in sync with
+  `themes/global/static/images/`.
+
+Edit these files and run `(cd betty && betty generate)` to see changes.
+
 ### MacFamilyTree data (`betty-mftpkg`)
 
 The `betty/betty-mftpkg/` directory is a Betty extension that loads a MacFamilyTree
@@ -114,7 +129,7 @@ invoke preview
 - `content/articles/` contains articles; nested source directories are mirrored
   under `output/articles/`.
 - `betty/betty-mftpkg/` is the Betty extension that loads `.mftpkg` packages.
-- `betty/` contains the Betty project; its generated site is copied into
+- `betty/` contains the Betty project (config, `assets/` theme overrides); its generated site is copied into
   `content/genealogie/` for Pelican to publish.
 - `themes/global/templates/` contains the page templates.
 - `themes/global/static/` contains theme stylesheets and images.

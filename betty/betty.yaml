@@ -24,7 +24,9 @@ extensions:
   privatizer: {}
   raspberry-mint: {}
   trees: {}
-  wikipedia: {}
+  wikipedia:
+    configuration:
+      populate_images: false
 genders: {}
 license: all-rights-reserved
 licenses: {}
