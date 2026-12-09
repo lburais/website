@@ -63,7 +63,7 @@ then rebuild the Pelican site.
 
 ### MacFamilyTree data (`betty-mftpkg`)
 
-The `betty-mftpkg/` directory is a Betty extension that loads a MacFamilyTree
+The `betty/betty-mftpkg/` directory is a Betty extension that loads a MacFamilyTree
 `.mftpkg` package every time Betty generates the site. It imports people,
 names, genders, parents and children, person and family events, places and
 coordinates, sources and citations, notes, and media. Media files are read
@@ -73,7 +73,7 @@ warning. Place hierarchies and family-level citations are not imported.
 Install it into the Betty tool, then enable it in `betty/betty.yaml`:
 
 ```sh
-uv tool install betty --with-editable ./betty-mftpkg --force
+uv tool install betty --with-editable ./betty/betty-mftpkg --force
 ```
 
 ```yaml
@@ -84,8 +84,8 @@ extensions:
 ```
 
 After changing the extension, reinstall it with the command above. Run its
-tests with `$(uv tool dir)/betty/bin/python -m unittest discover -s betty-mftpkg/tests`;
-see [`betty-mftpkg/README.md`](betty-mftpkg/README.md) for details.
+tests with `$(uv tool dir)/betty/bin/python -m unittest discover -s betty/betty-mftpkg/tests`;
+see [`betty/betty-mftpkg/README.md`](betty/betty-mftpkg/README.md) for details.
 
 ## Build and preview
 
@@ -113,7 +113,7 @@ invoke preview
 - `content/pages/` contains standalone pages.
 - `content/articles/` contains articles; nested source directories are mirrored
   under `output/articles/`.
-- `betty-mftpkg/` is the Betty extension that loads `.mftpkg` packages.
+- `betty/betty-mftpkg/` is the Betty extension that loads `.mftpkg` packages.
 - `betty/` contains the Betty project; its generated site is copied into
   `content/genealogie/` for Pelican to publish.
 - `themes/global/templates/` contains the page templates.

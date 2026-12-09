@@ -6,7 +6,7 @@ A [Betty](https://betty.readthedocs.io/) extension that loads a MacFamilyTree
 ## Install
 
 ```sh
-uv tool install betty --with-editable ./betty-mftpkg --force
+uv tool install betty --with-editable ./betty/betty-mftpkg --force
 ```
 
 ## Configure

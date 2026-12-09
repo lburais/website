@@ -372,7 +372,7 @@ class MftpkgLoader:
             self._own(_SOURCE, row["Z_PK"], source)
             self._add(source)
             if row["ZTEXT1"]:
-                self._add(Note(row["ZTEXT1"], id=f"NS{row['ZGEDCOMID']}", entity=source))
+                self._add(Note(str(row["ZTEXT1"]), id=f"NS{row['ZGEDCOMID']}", entity=source))
 
     def _load_files(self) -> None:
         resources = self._package / "resources"
@@ -496,6 +496,8 @@ class MftpkgLoader:
         for row in self._rows(
             "SELECT * FROM ZBASEOBJECT WHERE Z_ENT = ? ORDER BY Z_PK", _NOTE
         ):
+            if not row["ZTEXT"]:
+                continue
             owner = self._owner_of(row["ZOBJECT"])
             if owner is None:
                 self._logger.warning(f"Note {row['ZGEDCOMID']} has no supported owner and was skipped.")

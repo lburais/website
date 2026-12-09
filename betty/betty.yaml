@@ -20,7 +20,7 @@ extensions:
   maps: {}
   mftpkg:
     configuration:
-      file: /Volumes/Ra/Famille.mftpkg
+      file: /Users/laurent/Library/Mobile Documents/com~apple~CloudDocs/Télécharge­ments/Famille Burais.mftpkg
   privatizer: {}
   raspberry-mint: {}
   trees: {}
