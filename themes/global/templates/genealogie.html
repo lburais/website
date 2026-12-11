@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+
+{% block title %}{{ heading }} — Généalogie — {{ SITENAME }}{% endblock %}
+{% block extra_head %}
+<link rel="stylesheet" href="{{ SITEURL }}/{{ THEME_STATIC_DIR }}/css/genealogie.css">
+{% endblock %}
+
+{% macro person_link(id) -%}
+  <a href="{{ SITEURL }}/genealogie/personnes/{{ id }}.html">{{ genealogy.people[id].name }}</a>
+{%- endmacro %}
+
+{% macro ancestor(id, seen, depth) -%}
+  <li>{{ person_link(id) }}
+    {% if depth > 0 and id not in seen and genealogy.people[id].parents %}
+      <ul>{% for parent in genealogy.people[id].parents %}
+        {{ ancestor(parent, seen + [id], depth - 1) }}
+      {% endfor %}</ul>
+    {% endif %}
+  </li>
+{%- endmacro %}
+
+{% macro details(owner) -%}
+  {% for note in owner.notes %}<p class="genealogy-note">{{ note }}</p>{% endfor %}
+  {% if owner.sources %}
+    <p>Sources :
+      {% for source in owner.sources %}
+        <a href="{{ SITEURL }}/genealogie/sources.html#source-{{ source.id }}">{{ source.title }}</a>{% if not loop.last %}, {% endif %}
+      {% endfor %}
+    </p>
+  {% endif %}
+  {% if owner.media %}
+    <ul class="genealogy-media">
+      {% for item in owner.media %}
+        <li><a href="{{ SITEURL }}/genealogie/{{ item.url }}">
+          {% if item.image %}<img src="{{ SITEURL }}/genealogie/{{ item.url }}" alt="">{% endif %}
+          {{ item.title }}
+        </a></li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+{%- endmacro %}
+
+{% block content %}
+<main class="genealogy">
+  <nav aria-label="Navigation généalogique">
+    <a href="{{ SITEURL }}/genealogie/index.html">Personnes</a>
+    <a href="{{ SITEURL }}/genealogie/lieux.html">Lieux</a>
+    <a href="{{ SITEURL }}/genealogie/sources.html">Sources</a>
+    <a href="{{ SITEURL }}/">Accueil du site</a>
+  </nav>
+  <h1>{{ heading }}</h1>
+
+  {% if section == "index" %}
+    <label for="genealogy-search">Rechercher une personne</label>
+    <input id="genealogy-search" type="search" autocomplete="off">
+    <p>{{ genealogy.ordered|length }} personnes publiées</p>
+    <ul id="genealogy-people">
+      {% for item in genealogy.ordered %}<li>{{ person_link(item.id) }}</li>{% endfor %}
+    </ul>
+    <script>
+      const search = document.getElementById("genealogy-search");
+      const items = document.querySelectorAll("#genealogy-people li");
+      const normalize = value => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+      search.addEventListener("input", () => {
+        const query = normalize(search.value);
+        items.forEach(item => { item.hidden = !normalize(item.textContent).includes(query); });
+      });
+    </script>
+  {% elif section == "personne" %}
+    {% if person.parents %}
+      <h2>Ascendance</h2>
+      <ul>{{ ancestor(person.id, [], 4) }}</ul>
+    {% endif %}
+    {% if person.spouses %}
+      <h2>Conjoints</h2><ul>
+        {% for id in person.spouses %}<li>{{ person_link(id) }}</li>{% endfor %}
+      </ul>
+    {% endif %}
+    {% if person.children %}
+      <h2>Enfants</h2><ul>
+        {% for id in person.children %}<li>{{ person_link(id) }}</li>{% endfor %}
+      </ul>
+    {% endif %}
+    {% if person.events %}
+      <h2>Événements</h2><ul>
+        {% for event in person.events %}
+          <li><strong>{{ event.label }}</strong>{% if event.date %} — {{ event.date }}{% endif %}
+            {% if event.place %} — {{ event.place }}{% endif %}
+            {% if event.description %} — {{ event.description }}{% endif %}
+            {{ details(event) }}
+          </li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+    {{ details(person) }}
+  {% elif section == "lieux" %}
+    {% for name, people in genealogy.places %}
+      <h2>{{ name }}</h2><ul>
+        {% for id in people %}<li>{{ person_link(id) }}</li>{% endfor %}
+      </ul>
+    {% endfor %}
+  {% elif section == "sources" %}
+    {% for entry in genealogy.sources %}
+      <section id="source-{{ entry.source.id }}">
+        <h2>{{ entry.source.title }}</h2>
+        <p>{{ entry.source.author }}{% if entry.source.date %} — {{ entry.source.date }}{% endif %}</p>
+        <ul>{% for id in entry.people %}<li>{{ person_link(id) }}</li>{% endfor %}</ul>
+      </section>
+    {% endfor %}
+  {% endif %}
+</main>
+{% endblock %}

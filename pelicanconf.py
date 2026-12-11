@@ -32,7 +32,7 @@ THEME_STATIC_DIR = "theme"
 # seront accessibles hors-ligne et localement par vos templates HTML.
 # "pages" and "articles" are included so media are copied next to their generated pages
 # (FindPenguins trip/footprint articles carry their photos and videos).
-STATIC_PATHS = ["images", "pages", "articles", 'documents', 'genealogie']
+STATIC_PATHS = ["images", "pages", "articles", 'documents']
 
 # Empêche Pelican de traiter les fichiers .html de l'arbre comme des articles ou des pages
 ARTICLE_EXCLUDES = ['genealogie', 'genealogy']
@@ -45,11 +45,13 @@ PAGE_EXCLUDES = ['genealogie', 'genealogy']
 # à partir de votre fichier Markdown 'home.md' sans interférence avec les articles de blog.
 PLUGIN_PATHS = ["plugins"]
 # PLUGINS = ["flat_pages", "wikilinks", "fontawesome", "linkbyslug", "weasypdf", "pdfreader"]
-PLUGINS = ["flat_pages", "wikilinks", "fontawesome", "linkbyslug", "betty_copy"]
+PLUGINS = ["flat_pages", "wikilinks", "fontawesome", "linkbyslug", "mftpkg"]
 
-# Betty's generated site is copied into content/genealogie before each build.
-BETTY_PROJECT_PATH = os.path.join(os.path.dirname(__file__), "betty")
-BETTY_OUTPUT_PATH = os.path.join(BETTY_PROJECT_PATH, "output", "www")
+# The package path is supplied through the environment, not committed to git.
+# MFTPKG_PATH = os.environ.get("MFTPKG_PATH")
+MFTPKG_PATH = "/Users/laurent/Library/Mobile Documents/com~apple~CloudDocs/Télécharge­ments/Famille Burais.mftpkg"
+MFTPKG_INCLUDE_LIVING = True
+MFTPKG_MINIMUM_AGE = 120
 
 # Ensure 'documents' is treated as a source for articles (not excluded)
 ARTICLE_PATHS = ['articles', 'documents']  # Adjust 'articles' to match your existing setup
